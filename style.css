@@ -1,0 +1,234 @@
+:root {
+    --blue: #0a1f44; /* Глибокий синій */
+    --orange: #ff6600; /* Яскравий оранжевий */
+    --light-blue: #1c3d7d;
+    --white: #ffffff;
+    --gray: #f4f4f4;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--blue);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Навігація --- */
+header {
+    background-color: rgba(10, 31, 68, 0.9);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: flex-end; /* Кнопки справа */
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+    border-bottom: 2px solid var(--orange);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    padding: 10px 15px;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: var(--orange);
+    border-bottom: 2px solid var(--orange);
+}
+
+/* --- Основний контент --- */
+.container {
+    padding: 120px 50px 50px; /* Відступ зверху для фіксованого меню */
+    flex-grow: 1;
+}
+
+h1, h2 {
+    color: var(--orange);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- Сторінка 1: Вхід --- */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
+.login-box {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid var(--light-blue);
+    text-align: center;
+    width: 300px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: transparent;
+    border: 1px solid var(--light-blue);
+    color: var(--white);
+    box-sizing: border-box;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--orange);
+    color: var(--white);
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #e65c00;
+}
+
+/* --- Сторінка 2: Лого --- */
+.logo-display {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.main-logo-img {
+    max-width: 80%;
+    height: auto;
+    filter: drop-shadow(0 0 15px rgba(255, 102, 0, 0.5));
+}
+
+/* --- Сторінка 3: Підлоготипи --- */
+.history-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    gap: 20px;
+}
+
+.history-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--orange);
+    object-fit: cover;
+}
+
+/* --- Сторінка 3: Магазин (ВЕЛИКІ ФОТО) --- */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--white);
+    color: var(--blue);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 3px solid transparent;
+}
+
+.product-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-5px);
+}
+
+.product-img {
+    width: 100%;
+    height: 300px; /* Велика фіксована висота для фото */
+    object-fit: cover; /* Фото заповнює простір без деформації */
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-info h3 {
+    margin: 0 0 10px;
+}
+
+.buy-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--blue);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: var(--orange);
+}
+
+/* --- Сторінка 4: Кошик --- */
+.checkout-box {
+    background-color: var(--white);
+    color: var(--blue);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.checkout-box input, .checkout-box select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* --- Сторінка 5: QR --- */
+.qr-section {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.qr-container {
+    display: inline-block;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+    border: 10px solid var(--orange); /* Кастомна рамка */
+}
+
+.qr-container img {
+    width: 250px;
+    height: 250px;
+}
